@@ -17,6 +17,10 @@
             <a href="hakkimizda.html">Hakkımızda</a>
             <a href="iletisim.html">İletişim</a>
         </nav>
+        <button id="sepet-ac" class="sepet-ac">
+            🛒 Sepetim
+            <span id="sepet-adet">0</span>
+        </button>
     </header>
 
     <main>
@@ -24,29 +28,57 @@
             <h2>Menümüz</h2>
             <p>Lezzetlerimizi keşfedin.</p>
         </section>
-
+        <div class="arama-alani">
+            <label for="urun-arama">Ürün Ara</label>
+            <input type="search" id="urun-arama" placeholder="Aradığınız lezzeti keşfedin...">
+            <p id="urun-sayisi"></p>
+        </div>
         <section class="kategoriler">
             <h2>Kategoriler</h2>
-            <button type="button">Tümü</button>
-            <button type="button">Sıcak İçecekler</button>
-            <button type="button">Soğuk İçecekler</button>
-            <button type="button">Yiyecekler</button>
-            <button type="button">Tatlılar</button>
+
+            <button data-kategori="tumu">Tümü</button>
+            <button data-kategori="sicak-icecekler">Sıcak İçecekler</button>
+            <button data-kategori="soguk-icecekler">Soğuk İçecekler</button>
+            <button data-kategori="kahvaltilar">Kahvaltılar</button>
+            <button data-kategori="burger-sandvicler">Burger ve Sandviçler</button>
+            <button data-kategori="pizza-makarnalar">Pizza ve Makarnalar</button>
+            <button data-kategori="salata-atistirmaliklar">Salata ve Atıştırmalıklar</button>
+            <button data-kategori="tatlilar">Tatlılar</button>
+            <button data-kategori="biralar">Biralar</button>
+            <button data-kategori="saraplar">Şaraplar ve Şampanyalar</button>
+            <button data-kategori="kokteyller">Kokteyller</button>
+            <button data-kategori="viskiler">Viskiler</button>
+            <button data-kategori="rakilar">Rakılar</button>
+            <button data-kategori="diger-alkoller">Votka, Cin, Rom ve Tekila</button>
         </section>
 
         <section class="urunler">
             <h2>Ürünlerimiz</h2>
+            <div id="urun-listesi"></div>
         </section>
 
-        <section class="sepet">
-            <h2>Sepetim</h2>
-            <p>Sepetiniz şu anda boş.</p>
+        <div id="sepet-arka-plan"></div>
+
+        <section class="sepet" id="sepet-paneli">
+            <div class="sepet-baslik">
+                <h2>🛒 Sepetim</h2>
+                <button id="sepet-kapat" aria-label="Sepeti kapat">✕</button>
+            </div>
+
+            <div id="sepet-listesi"></div>
+
+            <div class="sepet-toplam">
+                <strong>Toplam Tutar:</strong>
+                <span id="sepet-toplam">0 TL</span>
+            </div>
         </section>
     </main>
 
     <footer>
         <p>BPR103 Ödev 1 | Arda Ataseven | 260053005</p>
     </footer>
+    <script src="js/urunler.js"></script>
+    <script src="js/menu.js"></script>
 </body>
 
 </html>

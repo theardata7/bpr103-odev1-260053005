@@ -48,6 +48,7 @@ footer {
     text-align: center;
     padding: 20px;
 }
+
 body {
     min-height: 100vh;
     display: flex;
@@ -62,11 +63,10 @@ main {
 footer {
     margin-top: auto;
 }
+
 .karsilama {
-    background-image: linear-gradient(
-        rgba(0, 0, 0, 0.45),
-        rgba(0, 0, 0, 0.45)
-    ), url("img/sahil.png");
+    background-image: linear-gradient(rgba(0, 0, 0, 0.45),
+            rgba(0, 0, 0, 0.45)), url("img/sahil.png");
 
     background-size: cover;
     background-position: center;
@@ -104,6 +104,7 @@ footer {
 .karsilama a:hover {
     background-color: #F3EBDD;
 }
+
 @media (max-width: 768px) {
     header {
         padding: 20px;
@@ -140,4 +141,370 @@ footer {
     footer {
         font-size: 12px;
     }
+}
+
+/* MENU BASLIGI */
+
+.menu-baslik {
+    text-align: center;
+    padding: 35px 15px;
+}
+
+.menu-baslik h2 {
+    font-size: 38px;
+    color: #214B46;
+    margin-bottom: 10px;
+}
+
+.menu-baslik p {
+    color: #666;
+    font-size: 18px;
+}
+
+/* KATEGORI BUTONLARI */
+
+.kategoriler {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.kategoriler h2 {
+    margin-bottom: 20px;
+}
+
+.kategoriler button {
+    background-color: transparent;
+    color: #214B46;
+    border: 1px solid #214B46;
+    padding: 12px 20px;
+    margin: 5px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.kategoriler button:hover,
+.kategoriler button.aktif {
+    background-color: #214B46;
+    color: white;
+}
+
+/* URUN LISTESI */
+
+.urunler h2 {
+    margin-bottom: 25px;
+}
+
+#urun-listesi {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+/* URUN KARTLARI */
+
+.urun-karti {
+    background-color: #fff;
+    border: 1px solid #e5ded2;
+    border-radius: 15px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    transition: 0.3s;
+}
+
+.urun-karti:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.urun-karti h3 {
+    color: #214B46;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.urun-karti p {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 20px;
+    flex: 1;
+}
+
+.urun-fiyat {
+    color: #214B46;
+    font-size: 23px;
+    border-top: 1px solid #e5ded2;
+    padding-top: 15px;
+}
+
+/* TABLET */
+
+@media (max-width: 768px) {
+    #urun-listesi {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .menu-baslik h2 {
+        font-size: 30px;
+    }
+}
+
+/* TELEFON */
+
+@media (max-width: 480px) {
+    #urun-listesi {
+        grid-template-columns: 1fr;
+    }
+
+    .kategoriler button {
+        font-size: 12px;
+        padding: 10px 14px;
+    }
+
+    .urun-karti {
+        padding: 20px;
+    }
+}
+
+/* URUN ARAMA ALANI */
+
+.arama-alani {
+    max-width: 650px;
+    margin: 0 auto 30px;
+    text-align: center;
+}
+
+.arama-alani label {
+    display: block;
+    color: #214B46;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+#urun-arama {
+    width: 100%;
+    padding: 16px 22px;
+    border: 1px solid #C49B65;
+    border-radius: 30px;
+    background-color: white;
+    color: #214B46;
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s;
+}
+
+#urun-arama:focus {
+    border-color: #214B46;
+    box-shadow: 0 0 0 3px rgba(33, 75, 70, 0.12);
+}
+
+#urun-sayisi {
+    margin-top: 12px;
+    color: #666;
+    font-size: 14px;
+}
+
+/* SEPET TASARIMI */
+
+.sepet {
+    background-color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-top: 40px;
+    border: 1px solid #e5ded2;
+}
+
+.sepet h2 {
+    color: #214B46;
+    margin-bottom: 20px;
+}
+
+.sepet-urun {
+    padding: 15px 0;
+    border-bottom: 1px solid #e5ded2;
+}
+
+.sepet-toplam {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 25px;
+    padding: 20px;
+    background-color: #214B46;
+    color: white;
+    border-radius: 10px;
+    font-size: 20px;
+}
+
+.sepete-ekle {
+    width: 100%;
+    padding: 12px;
+    margin-top: 18px;
+    border: none;
+    border-radius: 8px;
+    background-color: #214B46;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.sepete-ekle:hover {
+    background-color: #C49B65;
+    color: #202C2A;
+}
+
+.sepet-ac {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    z-index: 900;
+    background-color: #C49B65;
+    color: #202C2A;
+    border: none;
+    border-radius: 30px;
+    padding: 14px 22px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* SEPET SAYACI */
+
+#sepet-adet {
+    background-color: #214B46;
+    color: white;
+    border-radius: 50%;
+    padding: 5px 9px;
+    margin-left: 5px;
+}
+
+/* SAGDAN ACILAN SEPET PANELI */
+
+#sepet-paneli {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 420px;
+    max-width: 100%;
+    height: 100vh;
+    margin: 0;
+    padding: 25px;
+    border-radius: 0;
+    background-color: white;
+    z-index: 1001;
+    overflow-y: auto;
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 0.3s, visibility 0.3s;
+}
+
+#sepet-paneli.acik {
+    transform: translateX(0);
+    visibility: visible;
+}
+
+.sepet-baslik {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e5ded2;
+}
+
+.sepet-baslik h2 {
+    margin: 0;
+}
+
+#sepet-kapat {
+    border: none;
+    background: transparent;
+    font-size: 25px;
+    color: #214B46;
+    cursor: pointer;
+}
+
+/* ARKA PLAN KARARTMA */
+
+#sepet-arka-plan {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    display: none;
+}
+
+#sepet-arka-plan.acik {
+    display: block;
+}
+
+/* MOBIL SEPET BUTONU */
+
+@media (max-width: 480px) {
+    .sepet-ac {
+        top: auto;
+        bottom: 20px;
+        right: 15px;
+        font-size: 14px;
+    }
+}
+
+/* SEPET KONTROL BUTONLARI */
+
+.sepet-urun p {
+    font-weight: bold;
+    color: #214B46;
+    margin-bottom: 12px;
+}
+
+.sepet-kontroller {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.sepet-kontroller button {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #214B46;
+    border-radius: 8px;
+    background-color: #F3EBDD;
+    color: #214B46;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.sepet-kontroller button:hover {
+    background-color: #214B46;
+    color: white;
+}
+
+.sepet-kontroller span {
+    min-width: 25px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.sepet-kontroller .sepet-sil {
+    width: auto;
+    padding: 0 15px;
+    margin-left: auto;
+    background-color: #FCE8E8;
+    color: #B83232;
+    border-color: #B83232;
+    font-size: 14px;
+}
+
+.sepet-kontroller .sepet-sil:hover {
+    background-color: #B83232;
+    color: white;
 }
