@@ -119,6 +119,7 @@ function sepeteEkle(urunId) {
 }
 function sepetiGoster() {
     localStorage.setItem("velmora-sepet", JSON.stringify(sepet));
+    document.dispatchEvent(new Event("sepetGuncellendi"));
     const toplamAdet = sepet.reduce(function (toplam, urun) {
         return toplam + urun.adet;
     }, 0);

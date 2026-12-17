@@ -2074,3 +2074,82 @@ main:not(:has(.karsilama)) {
         margin-left: 0;
     }
 }
+/* MOBIL SAYFA MENUSU */
+
+.sayfalar-butonu {
+    display: none;
+}
+
+
+/* TELEFON NAVIGASYONU */
+
+@media (max-width: 767px) {
+
+    .site-header {
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .sayfalar-butonu {
+        display: block;
+        padding: 10px 12px;
+
+        background-color: transparent;
+        color: var(--logo-renk);
+
+        border: 1px solid var(--logo-renk);
+        border-radius: 24px;
+
+        font-size: 0.9rem;
+        font-weight: bold;
+
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .sayfalar-butonu:hover,
+    .sayfalar-butonu[aria-expanded="true"] {
+        background-color: var(--logo-renk);
+        color: var(--vurgu-yazi);
+    }
+
+    .site-header .header-butonlar {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .site-header nav {
+        display: none;
+    }
+
+    .site-header nav.acik {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+
+        width: 100%;
+        max-height: 45vh;
+        overflow-y: auto;
+
+        border-top: 1px solid var(--header-cizgi);
+        padding-top: 10px;
+    }
+
+    .site-header nav a {
+        width: 100%;
+        padding: 10px;
+        text-align: center;
+        font-size: 1rem;
+        border-radius: 8px;
+    }
+
+    .site-header nav a:hover,
+    .site-header nav a.aktif {
+        background-color: var(--logo-renk);
+        color: var(--vurgu-yazi);
+        border-bottom-color: transparent;
+    }
+
+}

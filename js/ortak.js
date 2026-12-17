@@ -79,3 +79,54 @@ navBaglantilari.forEach(function (baglanti) {
     }
 
 });
+// MOBIL NAVIGASYON
+
+const sayfalarButonu = document.querySelector(".sayfalar-butonu");
+
+const gezinme = document.getElementById("site-nav");
+
+
+sayfalarButonu.addEventListener("click", function () {
+
+    const acik = gezinme.classList.toggle("acik");
+
+    sayfalarButonu.setAttribute("aria-expanded", String(acik));
+
+});
+
+
+// ORTAK SEPET SAYACI
+
+const menuLinki = gezinme.querySelector('a[href="menu.html"]');
+
+
+function sepetSayisiniGoster() {
+
+    const kayitlar = veriOku("velmora-sepet", []);
+
+    let adet = 0;
+
+    for (const urun of kayitlar) {
+
+        adet += urun.adet;
+
+    }
+
+    menuLinki.textContent = `Menü (${adet})`;
+
+}
+
+
+// Sayfa acildiginda sepeti kontrol et
+
+sepetSayisiniGoster();
+
+
+// Sepet degistiginde sayaci guncelle
+
+document.addEventListener("sepetGuncellendi", sepetSayisiniGoster);
+
+
+// Tarayicida geri donuldugunde sayaci yenile
+
+window.addEventListener("pageshow", sepetSayisiniGoster);
