@@ -18,7 +18,13 @@ export function veriOku(anahtar, varsayilanDeger) {
         return varsayilanDeger;
 
     }
-""
-    return JSON.parse(kayit);
+    try {
+        return JSON.parse(kayit);
+    } catch (hata) {
+        // Eski sürümde kategori düz metin olarak saklanıyordu.
+        if (anahtar === "velmora-kategori") return kayit;
+        console.warn("Kayıt okunamadı", anahtar, hata.message);
+        return varsayilanDeger;
+    }
 
 }
