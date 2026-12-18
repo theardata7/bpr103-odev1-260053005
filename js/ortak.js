@@ -1,3 +1,4 @@
+console.log("BPR103 Ödev 1 | Arda Ataseven | 260053005");
 import { veriKaydet, veriOku } from "./depolama.js";
 
 
@@ -106,7 +107,7 @@ function sepetSayisiniGoster() {
 
     let adet = 0;
 
-    for (const urun of kayitlar) {
+    for (const urun of Array.isArray(kayitlar) ? kayitlar : []) {
 
         adet += urun.adet;
 

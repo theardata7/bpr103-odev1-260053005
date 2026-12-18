@@ -1,6 +1,7 @@
+import "./ortak.js";
 import { veriKaydet, veriOku } from "./depolama.js";
 
-console.log("BPR103 Ödev 1 | Arda Ataseven | 260053005");
+
 
 
 // HTML elemanlarini secme
