@@ -1,83 +1,77 @@
 <!DOCTYPE html>
 <html lang="tr">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Velmora Beach Café | Ana Sayfa</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&amp;family=Lora:wght@600;700&amp;display=swap">
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/png" href="img/velmora.png">
-    <script type="module" src="js/ortak.js"></script>
+    <script type="module" src="js/anasayfa.js"></script>
 </head>
-
 <body>
    <header class="site-header">
-
-    <h1 class="logo">
-
+    <div class="logo">
         <a href="index.html">
-
             <img src="img/velmora.png"
                 alt="Velmora güneş ve deniz logosu">
-
             <span class="logo-yazi">
-
                 <span class="logo-isim">Velmora</span>
-
                 <span class="logo-alt">BEACH CAFÉ</span>
-
             </span>
-
         </a>
-
-    </h1>
-
+    </div>
     <button type="button"
     class="sayfalar-butonu"
     aria-controls="site-nav"
     aria-expanded="false">
-
     ☰ Sayfalar
-
 </button>
-
 <nav id="site-nav">
-
         <a href="index.html">Ana Sayfa</a>
-
         <a href="menu.html">Menü</a>
-
         <a href="hakkimizda.html">Hakkımızda</a>
-
         <a href="iletisim.html">İletişim</a>
-
     </nav>
-
     <div class="header-butonlar">
-
         <button type="button"
             id="tema-butonu"
             class="tema-butonu">
-
             Koyu tema
-
         </button>
-
     </div>
-
 </header>
-    <main>
-        <section class="karsilama">
-            <h2>Denizin Kıyısında Bir Kahve Molası</h2>
-            <p>Alanya'nın eşsiz sahilinde kahvenin ve
-                gün batımının tadını çıkarın.</p>
-            <a href="menu.html">Menüyü İncele</a>
+    <main class="anasayfa">
+    <section class="karsilama">
+        <div>
+            <span class="ust-baslik">KLEOPATRA PLAJI · ALANYA</span>
+            <h1>Velmora Beach Café</h1>
+            <p>Denizin kıyısında bir kahve molası.</p>
+            <a class="dugme" href="menu.html">Menüyü incele</a>
+            <a class="dugme" href="iletisim.html">Masa ayırt</a>
+            <p id="durum" class="rozet"></p>
+        </div>
+    </section>
+    <div class="panel">
+        <section>
+            <h2>Neden biz?</h2>
+            <div class="nedenler">
+                <article>☕<h3>Fincanına göre</h3><p>Çekirdekleri siparişin geldiğinde, seçtiğin demleme yöntemine göre öğütüyoruz.</p></article>
+                <article>🍋<h3>Alanya limonları</h3><p>Limonatamıza sabah sıktığımız limonların kabuğunu da rendeliyoruz.</p></article>
+                <article>🌅<h3>Kıyıda akşam</h3><p>Güneş batarken terasta bir masa seç, çayın yanında dalgaları dinle.</p></article>
+            </div>
         </section>
-    </main>
-
-    <footer>
-        <p>BPR103 Ödev 1 | Arda Ataseven | 260053005</p>
-    </footer>
+        <section class="oneri">
+            <h2>Günün önerisi</h2>
+            <div id="oneri"></div>
+            <button type="button" id="degistir">Başka öner</button>
+        </section>
+        <section><h2>Öne çıkanlar</h2><div class="kartlar" id="yeniler"></div></section>
+    </div>
+</main>
+<footer>
+    <p>Saray Mahallesi, Kleopatra Plajı, Alanya / Antalya · Her gün 09.00 – 23.00</p>
+    <p>BPR103 Ödev 1 | Arda Ataseven | 260053005</p>
+</footer>
 </body>
-
 </html>
