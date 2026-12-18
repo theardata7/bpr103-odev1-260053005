@@ -1,139 +1,75 @@
 <!DOCTYPE html>
 <html lang="tr">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Velmora Beach Café | Menü</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&amp;family=Lora:wght@600;700&amp;display=swap">
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/png" href="img/velmora.png">
-    <script type="module" src="js/ortak.js"></script>
+    <script type="module" src="js/menu.js"></script>
 </head>
-
 <body>
    <header class="site-header">
-
     <h1 class="logo">
-
         <a href="index.html">
-
             <img src="img/velmora.png"
                 alt="Velmora güneş ve deniz logosu">
-
             <span class="logo-yazi">
-
                 <span class="logo-isim">Velmora</span>
-
                 <span class="logo-alt">BEACH CAFÉ</span>
-
             </span>
-
         </a>
-
     </h1>
-
     <button type="button"
     class="sayfalar-butonu"
     aria-controls="site-nav"
     aria-expanded="false">
-
     ☰ Sayfalar
-
 </button>
-
 <nav id="site-nav">
-
         <a href="index.html">Ana Sayfa</a>
-
-        <a href="menu.html" class="aktif"
-            aria-current="page">Menü</a>
-
+        <a href="menu.html">Menü</a>
         <a href="hakkimizda.html">Hakkımızda</a>
-
         <a href="iletisim.html">İletişim</a>
-
     </nav>
-
     <div class="header-butonlar">
-
         <button type="button"
             id="tema-butonu"
             class="tema-butonu">
-
             Koyu tema
-
         </button>
-
-        <button type="button"
-            id="sepet-ac"
-            class="sepet-ac">
-
-            🛒 Sepetim
-
-            <span id="sepet-adet">0</span>
-
-        </button>
-
+    <a class="dugme" href="#sepet-paneli">Sepetim (<span id="sepet-adet">0</span>)</a>
     </div>
-
 </header>
-
-    <main>
-        <section class="menu-baslik">
-            <h2>Menümüz</h2>
-            <p>Lezzetlerimizi keşfedin.</p>
-        </section>
-        <div class="arama-alani">
-            <label for="urun-arama">Ürün Ara</label>
-            <input type="search" id="urun-arama" placeholder="Aradığınız lezzeti keşfedin...">
-            <p id="urun-sayisi"></p>
-        </div>
-        <section class="kategoriler">
-            <h2>Kategoriler</h2>
-
-            <button data-kategori="tumu">Tümü</button>
-            <button data-kategori="sicak-icecekler">Sıcak İçecekler</button>
-            <button data-kategori="soguk-icecekler">Soğuk İçecekler</button>
-            <button data-kategori="kahvaltilar">Kahvaltılar</button>
-            <button data-kategori="burger-sandvicler">Burger ve Sandviçler</button>
-            <button data-kategori="pizza-makarnalar">Pizza ve Makarnalar</button>
-            <button data-kategori="salata-atistirmaliklar">Salata ve Atıştırmalıklar</button>
-            <button data-kategori="tatlilar">Tatlılar</button>
-            <button data-kategori="biralar">Biralar</button>
-            <button data-kategori="saraplar">Şaraplar ve Şampanyalar</button>
-            <button data-kategori="kokteyller">Kokteyller</button>
-            <button data-kategori="viskiler">Viskiler</button>
-            <button data-kategori="rakilar">Rakılar</button>
-            <button data-kategori="diger-alkoller">Votka, Cin, Rom ve Tekila</button>
-        </section>
-
-        <section class="urunler">
+    <main class="panel">
+    <section class="filtreler">
+        <h2>Menümüz</h2>
+        <p>Ürün görselleri temsilidir.</p>
+        <label for="arama">Ürün ara</label>
+        <input type="search" id="arama" placeholder="Ürün adı veya açıklaması">
+        <div class="kategoriler"></div>
+        <button type="button" id="vejetaryen" aria-pressed="false">Yalnızca vejetaryen</button>
+    </section>
+    <div class="menu-duzeni">
+        <section>
             <h2>Ürünlerimiz</h2>
-            <div id="urun-listesi"></div>
+            <p id="ozet" role="status"></p>
+            <div class="kartlar" id="urunler"></div>
         </section>
-
-        <div id="sepet-arka-plan"></div>
-
-        <section class="sepet" id="sepet-paneli">
-            <div class="sepet-baslik">
-                <h2>🛒 Sepetim</h2>
-                <button id="sepet-kapat" aria-label="Sepeti kapat">✕</button>
-            </div>
-
-            <div id="sepet-listesi"></div>
-
-            <div class="sepet-toplam">
-                <strong>Toplam Tutar:</strong>
-                <span id="sepet-toplam">0 TL</span>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <p>BPR103 Ödev 1 | Arda Ataseven | 260053005</p>
-    </footer>
-    <script src="js/urunler.js"></script>
-    <script src="js/menu.js"></script>
+        <aside id="sepet-paneli" class="sepet">
+            <h2>Sepetim</h2>
+            <div id="satirlar"></div>
+            <p id="toplam" role="status"></p>
+            <button type="button" id="bosalt">Sepeti boşalt</button>
+            <p id="uyari" role="alert"></p>
+            <a href="#arama">Ürünlere dön</a>
+        </aside>
+    </div>
+</main>
+<footer>
+    <p>Saray Mahallesi, Kleopatra Plajı, Alanya / Antalya · Her gün 09.00 – 23.00</p>
+    <p>BPR103 Ödev 1 | Arda Ataseven | 260053005</p>
+</footer>
 </body>
-
 </html>
